@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Travel Packages | Wanderlust Voyages</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Variables */
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #ff8c42;
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #f9f9f9;
+            --bg-white: #ffffff;
+            --container-width: 1200px;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+            --shadow-hover: 0 10px 30px rgba(0,0,0,0.15);
+            --transition: all 0.3s ease;
+            --border-radius: 10px;
+            --spacing: 1.5rem;
+        }
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        a:hover {
+            color: var(--secondary-color);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--secondary-color);
+            color: var(--bg-white);
+            padding: 0.8rem 1.8rem;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            background: #e67e3a;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+        }
+
+        .btn-primary:hover {
+            background: #005f91;
+        }
+
+        /* Header */
+        .main-header {
+            background: var(--bg-white);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+
+        .main-header.scrolled {
+            padding: 0.5rem 0;
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .main-header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .logo:hover {
+            transform: scale(1.05);
+        }
+
+        .main-nav ul {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .main-nav a {
+            color: var(--text-dark);
+            font-weight: 500;
+            position: relative;
+            padding: 0.5rem 0;
+        }
+
+        .main-nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                        url('https://images.unsplash.com/photo-1506197603052-3cc9c3a2e8c0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80') no-repeat center center/cover;
+            height: 50vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--text-light);
+            margin-top: 60px;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Filter Section */
+        .filter-section {
+            background: var(--bg-white);
+            padding: 2rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin: -3rem auto 3rem;
+            max-width: 1000px;
+        }
+
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .filter-group h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .filter-option input[type="checkbox"] {
+            margin-right: 0.8rem;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .filter-option input[type="checkbox"]:checked + label {
+            color: var(--secondary-color);
+            font-weight: 600;
+        }
+
+        .price-slider {
+            margin: 1rem 0;
+        }
+
+        .slider-container {
+            position: relative;
+            margin: 1rem 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 5px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        /* Packages Grid */
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .package-card {
+            background: var(--bg-white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .package-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .package-image {
+            height: 250px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .package-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .package-card:hover .package-image img {
+            transform: scale(1.05);
+        }
+
+        .package-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--secondary-color);
+            color: var(--text-light);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .package-content {
+            padding: 1.5rem;
+        }
+
+        .package-title {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .package-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .package-description {
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .package-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .package-price span {
+            font-size: 0.9rem;
+            font-weight: normal;
+            color: #666;
+        }
+
+        .package-features {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .package-features span {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Destination Cards */
+        .destinations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .destination-card {
+            position: relative;
+            height: 300px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .destination-card:hover {
+            transform: scale(1.03);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .destination-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: var(--text-light);
+            padding: 2rem 1.5rem 1.5rem;
+        }
+
+        .destination-overlay h3 {
+            color: var(--text-light);
+            margin-bottom: 0.5rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: var(--text-light);
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,186.7C384,213,480,235,576,213.3C672,192,768,128,864,128C960,128,1056,192,1152,213.3C1248,235,1344,213,1392,202.7L1440,192L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: var(--text-dark);
+            color: var(--text-light);
+            padding: 3rem 0 1rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--primary-color);
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column a {
+            color: var(--text-light);
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--primary-color);
+            opacity: 1;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1.5rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .filter-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-nav ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-white);
+                flex-direction: column;
+                gap: 0;
+                padding: 1rem 0;
+                box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            }
+
+            .main-nav ul.active {
+                display: flex;
+            }
+
+            .main-nav a {
+                padding: 1rem 2rem;
+            }
+
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .packages-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Mobile Menu Toggle */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header" id="header">
+        <div class="container">
+            <a href="index.html" class="logo">Wanderlust Voyages</a>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+            <nav class="main-nav">
+                <ul id="navMenu">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="packages.html" class="active">Packages</a></li>
+                    <li><a href="testimonials.html">Testimonials</a></li>
+                    <li><a href="blog.html">Blog</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Page Header -->
+        <section class="page-header">
+            <h1>Our Travel Packages</h1>
+        </section>
+
+        <!-- Filter Section -->
+        <div class="container">
+            <div class="filter-section">
+                <h2 style="text-align: center; margin-bottom: 2rem; color: var(--primary-color);">Find Your Perfect Trip</h2>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <h3>Destination</h3>
+                        <div class="filter-option">
+                            <input type="checkbox" id="europe" name="destination">
+                            <label for="europe">Europe</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="asia" name="destination">
+                            <label for="asia">Asia</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="africa" name="destination">
+                            <label for="africa">Africa</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="americas" name="destination">
+                            <label for="americas">Americas</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="australia" name="destination">
+                            <label for="australia">Australia/Oceania</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>Travel Style</h3>
+                        <div class="filter-option">
+                            <input type="checkbox" id="luxury" name="style">
+                            <label for="luxury">Luxury</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="adventure" name="style">
+                            <label for="adventure">Adventure</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="cultural" name="style">
+                            <label for="cultural">Cultural</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="family" name="style">
+                            <label for="family">Family</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="honeymoon" name="style">
+                            <label for="honeymoon">Honeymoon</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>Duration</h3>
+                        <div class="filter-option">
+                            <input type="checkbox" id="weekend" name="duration">
+                            <label for="weekend">Weekend Getaways</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="week" name="duration">
+                            <label for="week">1 Week</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="two-weeks" name="duration">
+                            <label for="two-weeks">2 Weeks</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="month" name="duration">
+                            <label for="month">Month+</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-group">
+                        <h3>Price Range</h3>
+                        <div class="price-slider">
+                            <div class="slider-labels">
+                                <span>$500</span>
+                                <span>$5000+</span>
+                            </div>
+                            <input type="range" min="500" max="5000" value="2500" class="slider" id="priceSlider">
+                        </div>
+                        <div style="text-align: center; margin-top: 0.5rem;">
+                            <span id="priceValue">$2,500</span>
+                        </div>
+                    </div>
+                </div>
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" id="applyFilters">Apply Filters</button>
+                    <button class="btn btn-primary" id="resetFilters" style="margin-left: 1rem;">Reset</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Packages Grid -->
+        <section class="section">
+            <div class="container">
+                <h2 class="section-title">Featured Travel Packages</h2>
+
+                <div class="packages-container" id="packagesContainer">
+                    <!-- Package 1 -->
+                    <div class="package-card" data-destination="europe" data-style="luxury cultural" data-duration="week" data-price="3899">
+                        <div class="package-image">
+                            <img src="https://images.unsplash.com/photo-1534351590666-13e3e96b5017?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="European Grand Tour">
+                            <span class="package-badge">Bestseller</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">European Grand Tour</h3>
+                            <div class="package-meta">
+                                <span>⭐⭐⭐⭐⭐</span>
+                                <span>14 Days</span>
+                            </div>
+                            <p class="package-description">Explore the best of Europe with private tours of iconic landmarks and hidden gems in 5 countries. Includes luxury accommodations and VIP experiences.</p>
+                            <div class="package-features">
+                                <span> Flights</span>
+                                <span> Hotels</span>
+                                <span> Transfers</span>
+                            </div>
+                            <div class="package-price">$3,899 <span>/ person</span></div>
+                            <a href="contact.html" class="btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package 2 -->
+                    <div class="package-card" data-destination="asia" data-style="luxury honeymoon" data-duration="week" data-price="2499">
+                        <div class="package-image">
+                            <img src="https://images.unsplash.com/photo-1507525428034-b723a9ce6890?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Maldives Luxury Escape">
+                            <span class="package-badge">Honeymoon Special</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Maldives Luxury Escape</h3>
+                            <div class="package-meta">
+                                <span>⭐⭐⭐⭐⭐</span>
+                                <span>7 Days</span>
+                            </div>
+                            <p class="package-description">Relax in overwater bungalows with private pools. Includes daily spa treatments, romantic dinners, and snorkeling adventures.</p>
+                            <div class="package-features">
+                                <span> Flights</span>
+                                <span> Hotels</span>
+                                <span> Meals</span>
+                            </div>
+                            <div class="package-price">$2,499 <span>/ person</span></div>
+                            <a href="contact.html" class="btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package 3 -->
+                    <div class="package-card" data-destination="africa" data-style="adventure" data-duration="two-weeks" data-price="4599">
+                        <div class="package-image">
+                            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="African Safari Adventure">
+                            <span class="package-badge">Adventure</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">African Safari Adventure</h3>
+                            <div class="package-meta">
+                                <span>⭐⭐⭐⭐⭐</span>
+                                <span>12 Days</span>
+                            </div>
+                            <p class="package-description">Experience the thrill of the wild with game drives in top national parks. Stay in luxury safari lodges and witness the Great Migration.</p>
+                            <div class="package-features">
+                                <span> Lodges</span>
+                                <span> Safari</span>
+                                <span> Meals</span>
+                            </div>
+                            <div class="package-price">$4,599 <span>/ person</span></div>
+                            <a href="contact.html" class="btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package 4 -->
+                    <div class="package-card" data-destination="americas" data-style="adventure family" data-duration="week" data-price="1899">
+                        <div class="package-image">
+                            <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Costa Rica Family Adventure">
+                            <span class="package-badge">Family Friendly</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Costa Rica Family Adventure</h3>
+                            <div class="package-meta">
+                                <span>⭐⭐⭐⭐⭐</span>
+                                <span>8 Days</span>
+                            </div>
+                            <p class="package-description">Perfect for families! Includes zip-lining, wildlife spotting, and beach time. Kid-friendly activities and accommodations.</p>
+                            <div class="package-features">
+                                <span> Flights</span>
+                                <span> Hotels</span>
+                                <span> Family</span>
+                            </div>
+                            <div class="package-price">$1,899 <span>/ person</span></div>
+                            <a href="contact.html" class="btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package 5 -->
+                    <div class="package-card" data-destination="australia" data-style="luxury" data-duration="two-weeks" data-price="5299">
+                        <div class="package-image">
+                            <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Australia & New Zealand">
+                            <span class="package-badge">Luxury</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Australia & New Zealand Grand Tour</h3>
+                            <div class="package-meta">
+                                <span>⭐⭐⭐⭐⭐</span>
+                                <span>15 Days</span>
+                            </div>
+                            <p class="package-description">Explore the best of both countries with private tours, luxury stays, and unique experiences like the Great Barrier Reef and Milford Sound.</p>
+                            <div class="package-features">
+                                <span> Flights</span>
+                                <span> Hotels</span>
+                                <span> Transfers</span>
+                            </div>
+                            <div class="package-price">$5,299 <span>/ person</span></div>
+                            <a href="contact.html" class="btn">Book Now</a>
+                        </div>
+                    </div>
+
+                    <!-- Package 6 -->
+                    <div class="package-card" data-destination="asia" data-style="cultural" data-duration="two-weeks" data-price="3199">
+                        <div class="package-image">
+                            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Japan Cultural Immersion">
+                            <span class="package-badge">Cultural</span>
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Japan Cultural Immersion</h3>
+                            <div class="package-meta">
+                                <span>⭐⭐⭐⭐⭐</span>
+                                <span>12 Days</span>
+                            </div>
+                            <p class="package-description">Discover ancient traditions and modern marvels. Includes tea ceremonies, temple stays, and bullet train travel between cities.</p>
+                            <div class="package-features">
+                                <span> Transport</span>
+                                <span> Ryokans</span>
+                                <span> Meals</span>
+                            </div>
+                            <div class="package-price">$3,199 <span>/ person</span></div>
+                            <a href="contact.html" class="btn">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Destinations -->
+        <section class="section" style="background: var(--bg-white);">
+            <div class="container">
+                <h2 class="section-title">Popular Destinations</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem; color: #666;">Explore our most sought-after destinations. Each offers unique experiences and unforgettable memories.</p>
+
+                <div class="destinations-grid">
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1534351590666-13e3e96b5017?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Europe">
+                        <div class="destination-overlay">
+                            <h3>Europe</h3>
+                            <p>15+ Countries</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1507525428034-b723a9ce6890?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Asia">
+                        <div class="destination-overlay">
+                            <h3>Asia</h3>
+                            <p>12+ Countries</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Africa">
+                        <div class="destination-overlay">
+                            <h3>Africa</h3>
+                            <p>8+ Countries</p>
+                        </div>
+                    </div>
+                    <div class="destination-card">
+                        <img src="https://images.unsplash.com/photo-1539635278303-d4002c07eae3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="South America">
+                        <div class="destination-overlay">
+                            <h3>South America</h3>
+                            <p>10+ Countries</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <div class="container">
+                <h2>Ready to Book Your Dream Trip?</h2>
+                <p>Our travel experts are ready to help you plan the perfect getaway. Whether you're looking for adventure, relaxation, or cultural immersion, we'll create an itinerary tailored just for you.</p>
+                <a href="contact.html" class="btn" style="background: var(--text-light); color: var(--text-dark);">Contact Us Today</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Wanderlust Voyages</h3>
+                    <p>Creating unforgettable travel experiences since 2008. Your journey begins with us.</p>
+                    <div class="social-links">
+                        <a href="#"></a>
+                        <a href="#"></a>
+                        <a href="#"></a>
+                        <a href="#"></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="packages.html">Travel Packages</a></li>
+                        <li><a href="testimonials.html">Testimonials</a></li>
+                        <li><a href="blog.html">Blog</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Popular Destinations</h3>
+                    <ul>
+                        <li><a href="#">Europe</a></li>
+                        <li><a href="#">Asia</a></li>
+                        <li><a href="#">South America</a></li>
+                        <li><a href="#">Africa</a></li>
+                        <li><a href="#">Australia</a></li>
+                        <li><a href="#">North America</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li> 123 Travel Street, New York, NY</li>
+                        <li> (123) 456-7890</li>
+                        <li> info@wanderlustvoyages.com</li>
+                        <li> Mon-Fri: 9am - 6pm</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Wanderlust Voyages. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Price slider
+        const priceSlider = document.getElementById('priceSlider');
+        const priceValue = document.getElementById('priceValue');
+
+        priceSlider.addEventListener('input', () => {
+            priceValue.textContent = `$${priceSlider.value}`;
+        });
+
+        // Filter functionality
+        document.getElementById('applyFilters').addEventListener('click', filterPackages);
+        document.getElementById('resetFilters').addEventListener('click', resetFilters);
+
+        function filterPackages() {
+            const packages = document.querySelectorAll('.package-card');
+            const destinationFilters = Array.from(document.querySelectorAll('input[name="destination"]:checked')).map(el => el.id);
+            const styleFilters = Array.from(document.querySelectorAll('input[name="style"]:checked')).map(el => el.id);
+            const durationFilters = Array.from(document.querySelectorAll('input[name="duration"]:checked')).map(el => el.id);
+            const priceFilter = parseInt(priceSlider.value);
+
+            packages.forEach(pkg => {
+                const destinationMatch = destinationFilters.length === 0 || destinationFilters.some(dest => pkg.dataset.destination.includes(dest));
+                const styleMatch = styleFilters.length === 0 || styleFilters.some(style => pkg.dataset.style.includes(style));
+                const durationMatch = durationFilters.length === 0 || durationFilters.some(dur => pkg.dataset.duration.includes(dur));
+                const priceMatch = parseInt(pkg.dataset.price) <= priceFilter;
+
+                if (destinationMatch && styleMatch && durationMatch && priceMatch) {
+                    pkg.style.display = 'block';
+                } else {
+                    pkg.style.display = 'none';
+                }
+            });
+        }
+
+        function resetFilters() {
+            // Reset all checkboxes
+            document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+                checkbox.checked = false;
+            });
+
+            // Reset price slider
+            priceSlider.value = 2500;
+            priceValue.textContent = '$2,500';
+
+            // Show all packages
+            document.querySelectorAll('.package-card').forEach(pkg => {
+                pkg.style.display = 'block';
+            });
+        }
+    </script>
+</body>
+</html>
